@@ -6,17 +6,19 @@
 **GitHub Repository**: [https://github.com/black12-ag/3dmenu](https://github.com/black12-ag/3dmenu)  
 **Live Site**: [https://restaurant-menu-3d-builder.netlify.app](https://restaurant-menu-3d-builder.netlify.app)
 
-A modern, mobile-first digital restaurant menu with persistent cart system, dynamic restaurant branding, and interactive 3D burger builder. Features bilingual (English/Amharic) interface and QR code integration for contactless ordering.
-
 ---
 
 ## 📱 Scan QR Code to View Live Site
 
 <p align="center">
-  <img src="live-site-qr.png" alt="Live Site QR Code" width="200" />
+  <img src="live-site-qr.png" alt="Live Site QR Code" width="250" />
 </p>
 
 **Live URL:** [https://restaurant-menu-3d-builder.netlify.app](https://restaurant-menu-3d-builder.netlify.app)
+
+---
+
+A modern, mobile-first digital restaurant menu with persistent cart system, dynamic restaurant branding, and interactive 3D burger builder. Features bilingual (English/Amharic) interface and QR code integration for contactless ordering.
 
 ---
 
@@ -188,10 +190,6 @@ npx netlify-cli deploy --prod --dir=dist
 ---
 
 ## 📱 QR Codes
-
-### Live Site QR
-
-<img src="live-site-qr.png" alt="Live Site QR" width="150" />
 
 ### Menu QR (for tables)
 
