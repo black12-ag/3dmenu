@@ -1,43 +1,63 @@
-# 🍽️ Cinema Cafe Menu
+# 🍽️ 3D Restaurant Menu
+
+[![Netlify Status](https://api.netlify.com/api/v1/badges/fd0d57c3-9f27-4009-9bfa-073e8db42b58/deploy-status)](https://app.netlify.com/sites/restaurant-menu-3d-builder/deploys)
 
 **Developer**: [@black12-ag](https://github.com/black12-ag)  
+**GitHub Repository**: [https://github.com/black12-ag/3dmenu](https://github.com/black12-ag/3dmenu)  
 **Live Site**: [https://restaurant-menu-3d-builder.netlify.app](https://restaurant-menu-3d-builder.netlify.app)
 
-A modern, mobile-first digital restaurant menu designed for Cinema Cafe. Features a bilingual (English/Amharic) interface, QR code integration for contactless ordering, and an interactive menu browsing experience optimized for phone users.
+A modern, mobile-first digital restaurant menu with persistent cart system, dynamic restaurant branding, and interactive 3D burger builder. Features bilingual (English/Amharic) interface and QR code integration for contactless ordering.
 
 ---
 
-## 📝 Project Description
+## 📱 Scan QR Code to View Live Site
 
-Cinema Cafe Menu is a progressive web application built to modernize the dining experience. Customers can scan a QR code at their table to instantly access the full menu on their phones - no app download required. The menu includes 50+ items across 9 categories including Ethiopian specialties, burgers, pizza, pasta, salads, and desserts.
+<p align="center">
+  <img src="live-site-qr.png" alt="Live Site QR Code" width="200" />
+</p>
 
-**Key Benefits:**
-
-- 📱 **Contactless Ordering** - Scan QR code to view menu instantly
-- 🌍 **Bilingual Support** - English and Amharic (አማርኛ) languages
-- ⚡ **Fast Loading** - Optimized for mobile networks
-- 🎨 **Beautiful Design** - Modern UI with smooth animations
-- 📞 **One-Tap Calling** - Direct call button for orders
+**Live URL:** [https://restaurant-menu-3d-builder.netlify.app](https://restaurant-menu-3d-builder.netlify.app)
 
 ---
 
-## 📱 Scan to View Menu
+## ✨ New Features
 
-Scan this QR code with your phone to instantly view the menu:
+### 🛒 Persistent Cart System
 
-<img src="menu-qr-code.png" alt="Menu QR Code" width="200" />
+- **localStorage Integration** - Cart items persist across browser sessions
+- **Real-time Item Count Badge** - Animated badge shows cart count
+- **Sliding Cart Panel** - Smooth animated cart drawer
+- **Quantity Management** - Add, remove, and update quantities
+- **Total Price Calculation** - Automatic subtotal, tax, and total
 
-**Or visit**: [https://restaurant-menu-3d-builder.netlify.app/menu](https://restaurant-menu-3d-builder.netlify.app/menu)
+### 🏨 Dynamic Restaurant Branding
+
+- **Restaurant Name Generator** - Creates unique, context-appropriate establishment names
+- **Consistent Branding** - Dynamic name displayed throughout UI
+- **Bilingual Support** - English and Amharic (አማርኛ) names
+
+### 📞 Call-to-Order Flow
+
+- **Phone Dialer Integration** - Opens phone dialer with restaurant number
+- **Custom Burger Orders** - Full customization with call-to-order
+
+### 🔗 "You May Also Like" Section
+
+- **Working Navigation** - Click items to view details
+- **Related Items** - Smart recommendations based on category
 
 ---
 
-## 🎯 Features
+## 🎯 Core Features
 
-- 🍔 **Interactive Burger Builder** - Build your burger with animated layers
+- 🍔 **Interactive 3D Burger Builder** - Build your burger with animated layers
+- 🛒 **Add to Cart** - Quick-add buttons on all menu items
 - 🍲 **Ethiopian Dishes** - Sarma, Injera, Tibs, Kitfo, Shiro, Gomen
 - 🍗 **Chicken Menu** - Grilled, Fried, Wings, Tikka
-- 📱 **Mobile Friendly** - Works perfectly on phones
+- 📱 **Mobile First** - Optimized for phone users
 - 🌍 **Bilingual** - English and Amharic (አማርኛ)
+- ⚡ **Fast Loading** - Optimized for mobile networks
+- 🎨 **Beautiful Animations** - Smooth transitions throughout
 
 ---
 
@@ -46,24 +66,26 @@ Scan this QR code with your phone to instantly view the menu:
 ```mermaid
 graph TD
     A[User] --> B[React App]
-    B --> C[Home Page]
-    B --> D[Menu Page]
-    B --> E[Item Detail Page]
-    B --> F[Contact Page]
+    B --> C[CartContext - localStorage]
+    B --> D[RestaurantContext - Dynamic Name]
 
-    E --> G[Burger Builder]
-    G --> H[Layer Animation]
-    G --> I[Price Calculator]
+    B --> E[Home Page]
+    B --> F[Menu Page]
+    B --> G[Item Detail Page]
+    B --> H[Contact Page]
 
-    D --> J[Categories]
-    J --> K[Ethiopian]
-    J --> L[Chicken]
-    J --> M[Burgers]
-    J --> N[Others]
+    G --> I[Burger Builder]
+    I --> J[3D Animation]
+    I --> K[Ingredient Toggle]
+    I --> L[Price Calculator]
 
-    B --> O[Netlify Functions]
-    O --> P[Create Order]
-    P --> Q[Order ID + Table Number]
+    C --> M[Add to Cart]
+    C --> N[Remove from Cart]
+    C --> O[Update Quantity]
+    C --> P[Persist to localStorage]
+
+    B --> Q[Netlify Functions]
+    Q --> R[Create Order]
 ```
 
 ---
@@ -72,28 +94,32 @@ graph TD
 
 ```bash
 # Clone
-git clone https://github.com/black12-ag/menu.git
-cd menu
+git clone https://github.com/black12-ag/3dmenu.git
+cd 3dmenu
 
 # Install
 npm install
 
-# Run
+# Run Dev Server
 npm run dev
+
+# Build for Production
+npm run build
 ```
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Tech          | Use        |
-| ------------- | ---------- |
-| React 18      | UI         |
-| TypeScript    | Types      |
-| Vite          | Build      |
-| Tailwind CSS  | Styles     |
-| Framer Motion | Animations |
-| Netlify       | Hosting    |
+| Tech          | Use                 |
+| ------------- | ------------------- |
+| React 18      | UI Framework        |
+| TypeScript    | Type Safety         |
+| Vite          | Build Tool          |
+| Tailwind CSS  | Styling             |
+| Framer Motion | Animations          |
+| localStorage  | Cart Persistence    |
+| Netlify       | Hosting & Functions |
 
 ---
 
@@ -102,15 +128,22 @@ npm run dev
 ```
 src/
 ├── components/
-│   └── BurgerBuilder/     # Interactive burger builder
+│   ├── BurgerBuilder/     # Interactive 3D burger builder
+│   ├── CartButton/        # Floating cart with sliding panel
+│   └── Header/            # Dynamic restaurant branding
+├── context/
+│   ├── CartContext.tsx    # Cart state + localStorage
+│   └── RestaurantContext  # Dynamic restaurant info
 ├── pages/
-│   ├── HomePage/
-│   ├── MenuPage/
-│   ├── ItemDetailPage/    # Shows burger builder
+│   ├── HomePage/          # Hero + Popular Items
+│   ├── MenuPage/          # All menu with Add to Cart
+│   ├── ItemDetailPage/    # Detail + You May Like
 │   └── ContactPage/
+├── utils/
+│   └── restaurantNameGenerator.ts  # Dynamic naming
 ├── data/
-│   ├── menuData.ts        # All menu items
-│   └── categories.ts      # Categories
+│   ├── menuData.ts        # 50+ menu items
+│   └── categories.ts      # 9 categories
 └── services/
     └── orderService.ts    # Order handling
 ```
@@ -119,15 +152,13 @@ src/
 
 ## 🍔 Burger Builder
 
-Add/remove ingredients:
+Customize your burger with:
 
-- 🥬 Lettuce
-- 🍅 Tomato
-- 🧀 Cheese
-- 🧅 Onion
-- 🥒 Pickles
-
-Toggle **Double Burger** for extra patty!
+- 🍗 **Patty Selection** - Grilled Chicken, Beef, Fish, Veggie
+- 🥬 **Add Ingredients** - Lettuce, Tomato, Cheese, Onion, Pickles, Bacon
+- ⚡ **Real-time Nutrition** - Calories, Protein, Fat, Carbs
+- 💰 **Dynamic Pricing** - Price updates as you customize
+- 🛒 **Add to Cart** - Save custom burgers
 
 ---
 
@@ -139,13 +170,38 @@ Toggle **Double Burger** for extra patty!
 | Chicken   | Grilled, Crispy, Wings, Tikka, Alfredo              |
 | Burgers   | Classic, Cheese, Chicken, Bacon, Veggie             |
 | Pizza     | Margherita, Pepperoni, Hawaiian, Meat Lovers        |
-| + More    | Pasta, Salads, Sandwiches, Cakes, Drinks            |
+| + More    | Pasta, Salads, Sandwiches, Cakes, Ice Cream, Drinks |
 
 ---
 
 ## 🔄 Deployment
 
-Auto-deploys to Netlify on every push to `main`.
+**Continuous Deployment** - Auto-deploys to Netlify on every push to `main` branch.
+
+### Deploy Manually
+
+```bash
+npm run build
+npx netlify-cli deploy --prod --dir=dist
+```
+
+---
+
+## 📱 QR Codes
+
+### Live Site QR
+
+<img src="live-site-qr.png" alt="Live Site QR" width="150" />
+
+### Menu QR (for tables)
+
+<img src="menu-qr-code.png" alt="Menu QR Code" width="150" />
+
+---
+
+## 📄 License
+
+MIT License - Feel free to use and modify!
 
 ---
 
