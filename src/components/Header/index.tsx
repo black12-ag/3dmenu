@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { useRestaurant } from '../../context/RestaurantContext';
 
 const Header: React.FC = () => {
   const location = useLocation();
+  const { restaurant } = useRestaurant();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -21,9 +24,9 @@ const Header: React.FC = () => {
   }, [location.pathname]);
 
   const navItems = [
-    { path: '/', label: 'Home', icon: '🏠' },
-    { path: '/menu', label: 'Menu', icon: '🍽️' },
-    { path: '/contact', label: 'Contact', icon: '📞' },
+    { path: '/', label: 'Home', labelAm: 'ዋና', icon: '🏠' },
+    { path: '/menu', label: 'Menu', labelAm: 'ምናሌ', icon: '🍽️' },
+    { path: '/contact', label: 'Contact', labelAm: 'አግኙን', icon: '📞' },
   ];
 
   const isActive = (path: string) => {
@@ -33,37 +36,37 @@ const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-orange-500 shadow-lg'
-          : 'bg-orange-500'
+          ? 'backdrop-blur-md bg-black/60'
+          : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <span className="text-2xl">🍽️</span>
+          <Link to="/" className="flex items-center gap-2">
+            <span className="text-3xl">🍔</span>
             <div className="hidden sm:block">
-              <span className="text-white font-bold text-xl block leading-tight">
-                Restaurant Menu
+              <span className="text-white font-bold text-lg block leading-tight">
+                {restaurant.name}
               </span>
-              <span className="text-orange-100 text-xs block leading-tight">
-                ምግብ ቤት
+              <span className="text-mcd-yellow text-xs block leading-tight">
+                {restaurant.nameAm}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
+                className={`px-4 py-2 rounded-full font-medium transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-white text-orange-500'
-                    : 'text-white hover:bg-orange-600'
+                    ? 'bg-mcd-yellow text-mcd-dark'
+                    : 'text-white hover:bg-white/10'
                 }`}
               >
                 <span className="mr-2">{item.icon}</span>
@@ -75,31 +78,14 @@ const Header: React.FC = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-white hover:bg-orange-600 transition-colors"
+            className="md:hidden w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
             aria-label="Toggle menu"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              {isMobileMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            {isMobileMenuOpen ? (
+              <X className="w-5 h-5 text-white" />
+            ) : (
+              <Menu className="w-5 h-5 text-white" />
+            )}
           </button>
         </div>
 
@@ -109,19 +95,22 @@ const Header: React.FC = () => {
             isMobileMenuOpen ? 'max-h-48 pb-4' : 'max-h-0'
           }`}
         >
-          <nav className="flex flex-col space-y-2">
+          <nav className="flex flex-col gap-2">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
+                className={`px-4 py-3 rounded-xl font-medium transition-all duration-200 flex items-center gap-3 ${
                   isActive(item.path)
-                    ? 'bg-white text-orange-500'
-                    : 'text-white hover:bg-orange-600'
+                    ? 'bg-mcd-yellow text-mcd-dark'
+                    : 'text-white bg-white/10 hover:bg-white/20'
                 }`}
               >
-                <span className="mr-3">{item.icon}</span>
-                {item.label}
+                <span className="text-xl">{item.icon}</span>
+                <div>
+                  <div className="font-bold">{item.label}</div>
+                  <div className="text-xs opacity-70">{item.labelAm}</div>
+                </div>
               </Link>
             ))}
           </nav>

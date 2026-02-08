@@ -60,6 +60,26 @@ export default {
           800: '#FFBC15',
           900: '#F0AD00',
         },
+        // McDonald's Dark Theme Colors
+        mcd: {
+          red: {
+            DEFAULT: '#DA291C',
+            dark: '#8B0000',
+            light: '#FF4444',
+          },
+          yellow: {
+            DEFAULT: '#FFC72C',
+            dark: '#E6A800',
+            light: '#FFE066',
+          },
+          dark: {
+            DEFAULT: '#1a0a0a',
+            100: '#2d1a1a',
+            200: '#1a0a0a',
+            300: '#0d0505',
+          },
+          glass: 'rgba(255, 255, 255, 0.1)',
+        },
       },
       fontFamily: {
         heading: ['Playfair Display', 'serif'],
@@ -73,6 +93,11 @@ export default {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'bounce-slow': 'bounce 2s infinite',
         'spin-slow': 'spin 3s linear infinite',
+        'float': 'float 3s ease-in-out infinite',
+        'float-delayed': 'float 3s ease-in-out 0.5s infinite',
+        'layer-assemble': 'layerAssemble 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        'glow': 'glow 2s ease-in-out infinite alternate',
+        'shimmer': 'shimmer 2s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -86,6 +111,23 @@ export default {
         slideDown: {
           '0%': { transform: 'translateY(-20px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        layerAssemble: {
+          '0%': { transform: 'translateY(-100px) scale(0.8)', opacity: '0' },
+          '60%': { transform: 'translateY(10px) scale(1.05)' },
+          '100%': { transform: 'translateY(0) scale(1)', opacity: '1' },
+        },
+        glow: {
+          '0%': { boxShadow: '0 0 5px rgba(255, 199, 44, 0.5)' },
+          '100%': { boxShadow: '0 0 20px rgba(255, 199, 44, 0.8), 0 0 40px rgba(255, 199, 44, 0.4)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
         },
       },
       boxShadow: {

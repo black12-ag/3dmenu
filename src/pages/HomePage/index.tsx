@@ -2,128 +2,222 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { menuItems } from '../../data/menuData';
+import { categories } from '../../data/categories';
+import { ChevronRight, Star, Clock, Phone, ShoppingCart } from 'lucide-react';
+import { useRestaurant } from '../../context/RestaurantContext';
+import { useCart } from '../../context/CartContext';
 
 const HomePage: React.FC = () => {
+  const { restaurant, whatsappNumber } = useRestaurant();
+  const { addToCart } = useCart();
+  
   // Get popular items for featured section
   const popularItems = menuItems.filter(item => item.isPopular).slice(0, 4);
 
-  const categories = [
-    { icon: '🍲', name: 'Ethiopian', id: 'ethiopian' },
-    { icon: '🍳', name: 'Breakfast', id: 'breakfast' },
-    { icon: '🍗', name: 'Chicken', id: 'chicken' },
-    { icon: '🍔', name: 'Burger', id: 'burger' },
-    { icon: '🍕', name: 'Pizza', id: 'pizza' },
-    { icon: '🥗', name: 'Salad', id: 'salad' },
-  ];
+  const handleQuickAdd = (e: React.MouseEvent, item: typeof menuItems[0]) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(item, 1);
+  };
 
   return (
-    <div className="min-h-screen bg-orange-50 pb-20">
+    <div className="min-h-screen bg-gradient-to-b from-[#1a0a0a] via-[#2d1a1a] to-[#1a0a0a]">
       {/* Hero Section */}
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="bg-gradient-to-b from-orange-100 to-orange-50 p-6 text-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="relative px-6 pt-8 pb-12 overflow-hidden"
       >
-        <motion.div 
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, type: "spring" }}
-          className="text-7xl mb-4"
-        >
-          🍽️
-        </motion.div>
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Welcome to Our Restaurant!</h1>
-        <p className="text-gray-600 mb-6 max-w-md mx-auto">
-          Browse our delicious menu and order your favorite food. Fast, easy, and tasty!
-        </p>
-        <Link 
-          to="/menu"
-          className="inline-block bg-orange-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-600 transition-colors shadow-lg hover:shadow-xl"
-        >
-          View Full Menu 🍔
-        </Link>
+        {/* Background glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-mcd-red/30 rounded-full blur-3xl" />
+        
+        <div className="relative max-w-md mx-auto text-center">
+          <motion.div 
+            initial={{ scale: 0, rotate: -180 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
+            className="text-7xl mb-4"
+          >
+            🍔
+          </motion.div>
+          
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="text-4xl font-bold mb-3"
+          >
+            <span className="mcd-text-gradient">{restaurant.name}</span>
+          </motion.h1>
+          
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="text-white/60 mb-2"
+          >
+            {restaurant.tagline}
+          </motion.p>
+          
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="text-mcd-yellow text-sm mb-8"
+          >
+            🍽️ {restaurant.nameAm}
+          </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+          >
+            <Link 
+              to="/menu"
+              className="inline-flex items-center gap-2 mcd-btn-primary text-lg"
+            >
+              <span>View Full Menu</span>
+              <ChevronRight className="w-5 h-5" />
+            </Link>
+          </motion.div>
+        </div>
       </motion.div>
 
-      {/* Categories Section */}
-      <div className="p-4">
-        <h2 className="text-xl font-bold text-gray-800 mb-4">Browse Categories</h2>
-        <div className="grid grid-cols-3 gap-3">
-          {categories.map((cat, index) => (
+      {/* Quick Info Cards */}
+      <div className="px-4 mb-8">
+        <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          {[
+            { icon: <Clock className="w-5 h-5" />, label: 'Open', value: '7AM-11PM' },
+            { icon: <Star className="w-5 h-5" />, label: 'Rating', value: '4.8 ⭐' },
+            { icon: <Phone className="w-5 h-5" />, label: 'Call', value: 'Order Now' },
+          ].map((item, index) => (
             <motion.div
-              key={cat.name}
+              key={item.label}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: 0.7 + index * 0.1 }}
+              className="mcd-glass rounded-xl p-3 text-center"
             >
-              <Link
-                to={`/menu?category=${cat.id}`}
-                className="block bg-white p-4 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="text-3xl mb-2">{cat.icon}</div>
-                <div className="text-sm font-medium text-gray-700">{cat.name}</div>
-              </Link>
+              <div className="text-mcd-yellow mb-1 flex justify-center">{item.icon}</div>
+              <div className="text-white font-bold text-sm">{item.value}</div>
+              <div className="text-white/50 text-xs">{item.label}</div>
             </motion.div>
           ))}
+        </div>
+      </div>
+
+      {/* Categories Section */}
+      <div className="px-4 mb-8">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span className="w-1 h-6 bg-mcd-yellow rounded-full" />
+            Browse Categories
+          </h2>
+          
+          <div className="grid grid-cols-3 gap-3">
+            {categories.slice(0, 6).map((cat, index) => (
+              <motion.div
+                key={cat.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.8 + index * 0.05 }}
+              >
+                <Link
+                  to={`/menu?category=${cat.id}`}
+                  className="block mcd-glass rounded-xl p-4 text-center hover:bg-white/20 transition-all duration-300 group"
+                >
+                  <div className="text-3xl mb-2 group-hover:scale-110 transition-transform">
+                    {cat.icon}
+                  </div>
+                  <div className="text-sm font-medium text-white">{cat.name}</div>
+                  <div className="text-xs text-white/50">{cat.nameAm}</div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Popular Items Section */}
-      <div className="p-4 mt-2">
-        <h2 className="text-xl font-bold text-gray-800 mb-4">Popular Items ⭐</h2>
-        <div className="space-y-3">
-          {popularItems.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Link
-                to={`/item/${item.id}`}
-                className="block bg-white rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow"
+      <div className="px-4 pb-8">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span className="w-1 h-6 bg-mcd-yellow rounded-full" />
+            Popular Items
+          </h2>
+          
+          <div className="space-y-3">
+            {popularItems.map((item, index) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1 + index * 0.1 }}
               >
-                <div className="flex gap-3">
-                  <div className="w-20 h-20 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
-                    <img 
-                      src={item.image} 
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-gray-800">{item.name}</h3>
-                    <p className="text-sm text-gray-500 line-clamp-2 mt-1">{item.description}</p>
-                    <div className="flex justify-between items-center mt-2">
-                      <span className="text-orange-600 font-bold">{item.price} ETB</span>
-                      <span className="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full">
-                        ⭐ Popular
-                      </span>
+                <Link
+                  to={`/item/${item.id}`}
+                  className="block mcd-card p-3 hover:bg-white/10 transition-all duration-300 group"
+                >
+                  <div className="flex gap-4">
+                    <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
+                      <img 
+                        src={item.image} 
+                        alt={item.name}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex-1 flex flex-col justify-center">
+                      <h3 className="font-bold text-white text-lg">{item.name}</h3>
+                      <p className="text-sm text-white/50 line-clamp-1">{item.description}</p>
+                      <div className="flex items-center justify-between mt-2">
+                        <span className="text-mcd-yellow font-bold">{item.price} ETB</span>
+                        {item.isPopular && (
+                          <span className="text-xs bg-mcd-yellow/20 text-mcd-yellow px-2 py-0.5 rounded-full">
+                            ⭐ Popular
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-center justify-center gap-2">
+                      <button
+                        onClick={(e) => handleQuickAdd(e, item)}
+                        className="w-10 h-10 rounded-full bg-mcd-yellow/20 flex items-center justify-center hover:bg-mcd-yellow hover:text-mcd-dark transition-all group/btn"
+                        aria-label="Add to cart"
+                      >
+                        <ShoppingCart className="w-5 h-5 text-mcd-yellow group-hover/btn:text-mcd-dark" />
+                      </button>
+                      <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-mcd-yellow transition-colors" />
                     </div>
                   </div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+                </Link>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Quick Contact Section */}
-      <div className="p-4 mt-2">
-        <div className="bg-white rounded-xl p-4 shadow-sm">
-          <h3 className="font-bold text-gray-800 mb-3">Quick Contact</h3>
-          <div className="space-y-2 text-sm">
-            <a href="tel:+251911234567" className="flex items-center gap-2 text-gray-600 hover:text-orange-500">
-              <span>📞</span> +251 911 234 567
+      {/* Call to Action */}
+      <div className="px-4 pb-24">
+        <div className="max-w-md mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.4 }}
+            className="mcd-card p-6 text-center"
+          >
+            <div className="text-4xl mb-3">📱</div>
+            <h3 className="text-xl font-bold text-white mb-2">Order on WhatsApp</h3>
+            <p className="text-white/60 mb-4">Fast and easy ordering via WhatsApp</p>
+            <a
+              href={`https://wa.me/${whatsappNumber}`}
+              className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-full transition-colors"
+            >
+              <span>💬</span>
+              <span>Chat Now</span>
             </a>
-            <p className="flex items-center gap-2 text-gray-600">
-              <span>📍</span> Cinema Building, Addis Ababa
-            </p>
-            <p className="flex items-center gap-2 text-gray-600">
-              <span>🕐</span> Open 7AM - 11PM Daily
-            </p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

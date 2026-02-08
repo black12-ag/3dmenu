@@ -1,2 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
 # Local Netlify folder
 .netlify
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Video files
+*.MP4
+*.mp4
+*.mov
+
+# Screenshots (optional - keep if needed for docs)
+# screenshots/
+# *.png

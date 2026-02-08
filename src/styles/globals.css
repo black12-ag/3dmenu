@@ -78,6 +78,63 @@
     @apply dark:bg-secondary-500/90 dark:border-secondary-400/30;
   }
 
+  /* McDonald's Dark Theme Components */
+  .mcd-gradient {
+    background: linear-gradient(180deg, #1a0a0a 0%, #2d1a1a 50%, #1a0a0a 100%);
+  }
+
+  .mcd-gradient-red {
+    background: linear-gradient(180deg, #8B0000 0%, #DA291C 50%, #8B0000 100%);
+  }
+
+  .mcd-glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .mcd-glass-selected {
+    @apply backdrop-blur-md bg-mcd-yellow/20 border-2 border-mcd-yellow;
+    box-shadow: 0 0 20px rgba(255, 199, 44, 0.4);
+  }
+
+  .mcd-btn-primary {
+    background: linear-gradient(135deg, #FFC72C 0%, #E6A800 100%);
+    @apply text-mcd-dark font-bold px-8 py-4 rounded-full;
+    @apply transition-all duration-300;
+    box-shadow: 0 4px 15px rgba(255, 199, 44, 0.4);
+  }
+
+  .mcd-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 199, 44, 0.6);
+  }
+
+  .mcd-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .mcd-btn-secondary {
+    @apply backdrop-blur-md bg-white/10 text-white font-medium px-6 py-3 rounded-full;
+    @apply border border-white/30 transition-all duration-300;
+  }
+
+  .mcd-btn-secondary:hover {
+    @apply bg-white/20;
+  }
+
+  .mcd-card {
+    @apply backdrop-blur-md bg-white/5 rounded-2xl;
+    @apply border border-white/10;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .mcd-text-gradient {
+    background: linear-gradient(135deg, #FFC72C 0%, #FFE066 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
   .btn-primary {
     @apply bg-primary-400 text-white font-medium px-6 py-3 rounded-xl;
     @apply hover:bg-primary-500 transition-all duration-200;
@@ -169,4 +226,105 @@
 ::selection {
   @apply bg-primary-400/30 text-secondary-500;
   @apply dark:text-cream-200;
+}
+
+/* Cart Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cartBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes cartPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 199, 44, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(255, 199, 44, 0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-cart-bounce {
+  animation: cartBounce 0.4s ease-out;
+}
+
+.animate-cart-pulse {
+  animation: cartPulse 1.5s ease-in-out infinite;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area padding for iOS devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
