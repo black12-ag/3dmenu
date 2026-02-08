@@ -1,15 +1,15 @@
-functionsDirectory = "/Users/munirkabir/Desktop/ShegerPay/cinema-cafe-menu/netlify/functions"
+functionsDirectory = "/Users/munirkabir/Desktop/menu/netlify/functions"
 functionsDirectoryOrigin = "config"
 headersOrigin = "config"
 redirectsOrigin = "config"
 plugins = []
 
 [build]
-publish = "/Users/munirkabir/Desktop/ShegerPay/cinema-cafe-menu/dist"
+publish = "/Users/munirkabir/Desktop/menu/dist"
 publishOrigin = "config"
 commandOrigin = "config"
 command = "npm run build"
-functions = "/Users/munirkabir/Desktop/ShegerPay/cinema-cafe-menu/netlify/functions"
+functions = "/Users/munirkabir/Desktop/menu/netlify/functions"
 
 [build.environment]
 NODE_VERSION = "18"

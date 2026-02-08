@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { menuItems } from '../../data/menuData';
 import { categories } from '../../data/categories';
@@ -8,6 +8,7 @@ import { useCart } from '../../context/CartContext';
 
 const MenuPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { addToCart } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
     searchParams.get('category')
@@ -43,6 +44,11 @@ const MenuPage: React.FC = () => {
   }, [selectedCategory, searchTerm]);
 
   const handleCategorySelect = (categoryId: string | null) => {
+    // If drinks category is selected, navigate to drinks page
+    if (categoryId === 'drinks') {
+      navigate('/drinks');
+      return;
+    }
     setSelectedCategory(categoryId);
     if (categoryId) {
       setSearchParams({ category: categoryId });

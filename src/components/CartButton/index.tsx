@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingCart, X, Trash2, Plus, Minus, Phone } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
@@ -6,25 +6,26 @@ import { useRestaurant } from '../../context/RestaurantContext';
 import { Link } from 'react-router-dom';
 
 const CartButton: React.FC = () => {
-  const { cartItems, getCartCount, getCartTotal, updateQuantity, removeFromCart, clearCart } = useCart();
+  // Use memoized values directly for faster updates
+  const { cartItems, cartCount, cartTotal, updateQuantity, removeFromCart, clearCart } = useCart();
   const { phoneNumber, restaurant } = useRestaurant();
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [prevCount, setPrevCount] = useState(0);
+  const prevCountRef = useRef(0);
 
-  const cartCount = getCartCount();
-  const cartTotal = getCartTotal();
   const taxAmount = cartTotal * 0.15;
   const grandTotal = cartTotal + taxAmount;
 
-  // Animate badge when count changes
+  // Animate badge when count changes - optimized with ref
   useEffect(() => {
-    if (cartCount !== prevCount && cartCount > prevCount) {
+    if (cartCount !== prevCountRef.current && cartCount > prevCountRef.current) {
       setIsAnimating(true);
-      setTimeout(() => setIsAnimating(false), 300);
+      const timer = setTimeout(() => setIsAnimating(false), 200); // Faster animation
+      prevCountRef.current = cartCount;
+      return () => clearTimeout(timer);
     }
-    setPrevCount(cartCount);
-  }, [cartCount, prevCount]);
+    prevCountRef.current = cartCount;
+  }, [cartCount]);
 
   // Close cart on escape key
   useEffect(() => {

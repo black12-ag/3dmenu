@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { menuItems } from '../../data/menuData';
 import { categories } from '../../data/categories';
-import { ChevronRight, Star, Clock, Phone, ShoppingCart } from 'lucide-react';
+import { ChevronRight, Star, Clock, Phone, ShoppingCart, X } from 'lucide-react';
 import { useRestaurant } from '../../context/RestaurantContext';
 import { useCart } from '../../context/CartContext';
 
 const HomePage: React.FC = () => {
   const { restaurant, whatsappNumber } = useRestaurant();
   const { addToCart } = useCart();
+  const [showCallModal, setShowCallModal] = useState(false);
   
   // Get popular items for featured section
   const popularItems = menuItems.filter(item => item.isPopular).slice(0, 4);
@@ -90,7 +91,6 @@ const HomePage: React.FC = () => {
           {[
             { icon: <Clock className="w-5 h-5" />, label: 'Open', value: '7AM-11PM' },
             { icon: <Star className="w-5 h-5" />, label: 'Rating', value: '4.8 ⭐' },
-            { icon: <Phone className="w-5 h-5" />, label: 'Call', value: 'Order Now' },
           ].map((item, index) => (
             <motion.div
               key={item.label}
@@ -104,6 +104,18 @@ const HomePage: React.FC = () => {
               <div className="text-white/50 text-xs">{item.label}</div>
             </motion.div>
           ))}
+          {/* Call to Order Card */}
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9 }}
+            onClick={() => setShowCallModal(true)}
+            className="mcd-glass rounded-xl p-3 text-center hover:bg-white/20 transition-all active:scale-95"
+          >
+            <div className="text-mcd-yellow mb-1 flex justify-center"><Phone className="w-5 h-5" /></div>
+            <div className="text-white font-bold text-sm">Order Now</div>
+            <div className="text-white/50 text-xs">Call</div>
+          </motion.button>
         </div>
       </div>
 
@@ -220,6 +232,51 @@ const HomePage: React.FC = () => {
           </motion.div>
         </div>
       </div>
+
+      {/* Call to Order Modal */}
+      <AnimatePresence>
+        {showCallModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={() => setShowCallModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="mcd-card max-w-sm w-full p-6 text-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setShowCallModal(false)}
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="text-6xl mb-4">📞</div>
+              <h3 className="text-xl font-bold text-white mb-2">Call to Order</h3>
+              <p className="text-white/60 mb-6">Room service is ready to take your order</p>
+
+              <div className="bg-white/10 rounded-xl p-4 mb-6">
+                <p className="text-sm text-white/50 mb-1">Call us at</p>
+                <p className="text-2xl font-bold text-mcd-yellow">+251 91 234 5678</p>
+              </div>
+
+              <a
+                href="tel:+251912345678"
+                className="mcd-btn-primary w-full inline-flex items-center justify-center gap-2"
+              >
+                <Phone className="w-5 h-5" />
+                <span>Call Now</span>
+              </a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

@@ -17,6 +17,8 @@ import ItemDetailPage from './pages/ItemDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import QRCodePage from './pages/QRCodePage';
+import DrinksMenuPage from './pages/DrinksMenuPage';
+import DrinkDetailPage from './pages/DrinkDetailPage';
 
 /**
  * Main App Content Component
@@ -25,6 +27,8 @@ import QRCodePage from './pages/QRCodePage';
 const AppContent: React.FC = () => {
   const location = useLocation();
   const isItemDetailPage = location.pathname.startsWith('/item/');
+  const isDrinkDetailPage = location.pathname.startsWith('/drink/');
+  const isDetailPage = isItemDetailPage || isDrinkDetailPage;
   
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#1a0a0a] via-[#2d1a1a] to-[#1a0a0a]">
@@ -33,7 +37,7 @@ const AppContent: React.FC = () => {
       <CartButton />
       {/* Add padding-top to account for fixed header (64px = h-16) */}
       {/* Add padding-bottom for mobile bottom nav on non-detail pages */}
-      <main className={`pt-16 ${isItemDetailPage ? '' : 'pb-16 md:pb-0'}`}>
+      <main className={`pt-16 ${isDetailPage ? '' : 'pb-16 md:pb-0'}`}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
@@ -41,6 +45,8 @@ const AppContent: React.FC = () => {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/qr-code" element={<QRCodePage />} />
+          <Route path="/drinks" element={<DrinksMenuPage />} />
+          <Route path="/drink/:id" element={<DrinkDetailPage />} />
         </Routes>
       </main>
       <MobileBottomNav />

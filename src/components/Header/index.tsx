@@ -26,6 +26,7 @@ const Header: React.FC = () => {
   const navItems = [
     { path: '/', label: 'Home', labelAm: 'ዋና', icon: '🏠' },
     { path: '/menu', label: 'Menu', labelAm: 'ምናሌ', icon: '🍽️' },
+    { path: '/drinks', label: 'Drinks', labelAm: 'መጠጦች', icon: '🥤' },
     { path: '/contact', label: 'Contact', labelAm: 'አግኙን', icon: '📞' },
   ];
 

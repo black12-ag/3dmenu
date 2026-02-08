@@ -4,16 +4,18 @@ import { Link, useLocation } from 'react-router-dom';
 const MobileBottomNav: React.FC = () => {
   const location = useLocation();
 
-  // Hide bottom nav on item detail pages to not cover the "Call to Order" button
+  // Hide bottom nav on item detail pages and drink detail pages to not cover the "Call to Order" button
   const isItemDetailPage = location.pathname.startsWith('/item/');
-  
-  if (isItemDetailPage) {
+  const isDrinkDetailPage = location.pathname.startsWith('/drink/');
+
+  if (isItemDetailPage || isDrinkDetailPage) {
     return null;
   }
 
   const navItems = [
     { path: '/', label: 'Home', labelAm: 'ዋና', icon: '🏠' },
     { path: '/menu', label: 'Menu', labelAm: 'ምናሌ', icon: '🍽️' },
+    { path: '/drinks', label: 'Drinks', labelAm: 'መጠጦች', icon: '🥤' },
     { path: '/contact', label: 'Contact', labelAm: 'አግኙን', icon: '📞' },
   ];
 
